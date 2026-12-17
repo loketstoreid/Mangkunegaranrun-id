@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="only light" />
+  <title>Pendaftaran Diterima — Permata Bank MNRN 2027</title>
+  <meta name="description" content="Konfirmasi pendaftaran Permata Bank MNRN 2027 — nomor registrasi dan status verifikasi pembayaran." />
+  <meta property="og:title" content="Pendaftaran Diterima — Permata Bank MNRN 2027" />
+  <meta property="og:description" content="Formulir pendaftaran peserta Permata Bank MNRN 2027 — ajang lari Mangkunegaran Run edisi 2027 di Kota Solo, Minggu, 18 April 2027." />
+  <meta property="og:image" content="assets/image/banner.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/image/icon.png" sizes="87x71" type="image/png" />
+
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script src="assets/vendor/js/tailwindcss.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#027ece',
+              hover: '#026baa',
+              dark: '#003456',
+              mid: '#004f82',
+              subtle: '#f0f1ff',
+              'subtle-2': '#d7edfc',
+            },
+            bg: {
+              DEFAULT: '#fff',
+              subtle: '#f7f9fd',
+              page: '#eef2f7',
+            },
+            border: {
+              DEFAULT: '#e5e7eb',
+              soft: '#ededed',
+              blue: '#dde5e9',
+              strong: '#d1d5db',
+            },
+            text: {
+              DEFAULT: '#060609',
+              muted: '#535a56',
+              'muted-2': '#6b7280',
+              subtle: '#99a1af',
+            },
+            success: '#059669',
+            danger: '#dc2626',
+            'surface-hover': '#f3f4f6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'monospace'],
+          },
+          spacing: {
+            '4.5': '1.125rem',
+            '5.5': '1.375rem',
+            '18': '4.5rem',
+          },
+          fontSize: {
+            '15px': '15px',
+          },
+          maxWidth: {
+            '7xl': '80rem',
+            '90': '22.5rem',
+          },
+          aspectRatio: {
+            '16/9': '16 / 9',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .checkmark {
+      width: 76px; height: 76px; margin: 0 auto 20px; border-radius: 999px;
+      display: grid; place-items: center;
+      background: var(--color-brand-subtle-2); border: 1px solid #b3dbf5;
+      animation: pop .65s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .checkmark svg { width: 37px; height: 37px; stroke: var(--color-brand); stroke-width: 2.6;
+      fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes pop { from { transform: scale(.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .eyebrow { color: var(--color-brand); font-size: 11px; font-weight: 800; letter-spacing: 3px; }
+    .lead { max-width: 520px; margin: 0 auto; color: var(--color-text-muted); font-size: 14px; line-height: 1.8; }
+    .regno-box {
+      margin: 22px auto 6px; padding: 16px 22px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--color-brand-dark) 0%, var(--color-brand-mid) 47%, var(--color-brand) 82%);
+      color: #fff; text-align: center; max-width: 420px;
+    }
+    .regno-box .lbl { font-size: 10px; letter-spacing: 2.5px; opacity: .85; font-weight: 800; }
+    .regno-box .val { font-size: 26px; font-weight: 800; letter-spacing: 1.5px; margin-top: 6px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+      padding: 8px 14px; border: 1px solid #eadfbe; border-radius: 999px;
+      background: #fdf6e3; color: #8a5a1c; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #c49a3b;
+      box-shadow: 0 0 0 4px rgba(196,154,59,.13); }
+    .rp-notice { margin: 0 28px 25px; padding: 15px 17px;
+      border: 1px solid var(--color-border-blue); border-left: 3px solid var(--color-brand);
+      border-radius: 12px; background: var(--color-bg-subtle);
+      color: var(--color-text-muted); font-size: 13px; line-height: 1.8; }
+    .rp-notice strong { color: var(--color-text); }
+    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 13px; border-bottom: 1px solid var(--color-border);
+      color: var(--color-text); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; }
+    .ref { font-size: 11px; color: var(--color-text-muted); font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .item { padding: 14px 0; border-bottom: 1px solid var(--color-border); min-width: 0; }
+    .item span { display: block; color: var(--color-text-muted); font-size: 11px; margin-bottom: 6px; }
+    .item strong { display: block; color: var(--color-text); font-size: 13px; overflow-wrap: anywhere; }
+    .payment { margin-top: 20px; padding: 17px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--color-brand-dark) 0%, var(--color-brand-mid) 47%, var(--color-brand) 82%);
+      color: #fff; }
+    .payment-row { display: flex; justify-content: space-between; gap: 15px; font-size: 12px; color: rgba(255,255,255,.85); }
+    .payment-row strong { color: #fff; text-align: right; }
+    .payment-row + .payment-row { margin-top: 10px; }
+    .rp-btn { display: inline-flex; justify-content: center; align-items: center;
+      min-height: 48px; padding: 12px 24px; border-radius: 999px;
+      text-decoration: none; border: 1px solid transparent;
+      font-size: 14px; font-weight: 700; font-family: inherit; letter-spacing: .1px;
+      cursor: pointer; transition: background .15s ease, transform .15s ease; }
+    .rp-btn:hover { transform: translateY(-1px); }
+    .rp-btn:focus-visible { outline: 3px solid rgba(2,126,206,.3); outline-offset: 3px; }
+    .btn-primary { background: var(--color-brand); color: #fff; box-shadow: 0 3px 9px rgba(2,126,206,.2); }
+    .btn-primary:hover { background: var(--color-brand-hover); }
+    .btn-secondary { background: #fff; color: var(--color-text); border: 1px solid var(--color-border); font-weight: 600; }
+    .btn-secondary:hover { background: var(--color-bg-subtle); }
+    .missing { display: none; margin: 0 28px 25px; padding: 15px; border-radius: 12px;
+      background: #fef2f2; color: var(--color-danger); font-size: 13px; line-height: 1.7; }
+    @media(max-width:560px) {
+      .details { gap: 0 14px; }
+      .rp-btn { flex: 1; padding: 12px 14px; font-size: 13px; }
+      .rp-notice, .missing { margin-left: 18px; margin-right: 18px; }
+    }
+    @media print {
+      header, footer, .actions { display: none !important; }
+      main { width: 100%; margin: 0; }
+    }
+  </style>
+
+</head>
+<body class="min-h-full flex flex-col bg-white text-gray-900">
+
+  <header class="relative lg:fixed lg:inset-x-0 lg:top-0 lg:z-50 bg-white border-b border-border-soft">
+    <nav class="max-w-[1240px] mx-auto h-14 lg:h-[68px] pl-4 pr-2 lg:px-6 flex items-center gap-2 lg:gap-7">
+
+      <a class="flex items-center shrink-0" aria-label="Regplus" href="index.html">
+        <img alt="Regplus" width="87" height="71" decoding="async" class="h-[34px] lg:h-10 w-auto" src="assets/image/logo-regplus.png" />
+      </a>
+
+      <div class="ml-auto flex items-center gap-2 lg:gap-6">
+        <a class="hidden lg:inline whitespace-nowrap text-[15px] font-medium transition-colors text-text-muted-2 hover:text-text" href="index.html">Kembali ke Event</a>
+        <span aria-hidden="true" class="hidden lg:block w-px h-6 bg-border"></span>
+        <span class="hidden lg:inline-flex">
+          <button type="button" aria-label="Switch language to English" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold uppercase tracking-wider border border-border-blue bg-white text-text-muted hover:border-brand hover:text-brand transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
+            <svg viewBox="0 0 20 20" fill="none" class="w-3.5 h-3.5" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"></circle><path d="M2 10h16M10 2c2.5 2.5 2.5 13 0 16M10 2c-2.5 2.5-2.5 13 0 16" stroke="currentColor" stroke-width="1.4"></path></svg>
+            ID
+          </button>
+        </span>
+
+        <a class="lg:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-[13px] font-semibold border border-border-blue bg-white text-text-muted hover:border-brand hover:text-brand transition-colors" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          Kembali
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 lg:pt-[69px]">
+    <div class="max-w-[760px] mx-auto px-5 lg:px-8 pt-6 lg:pt-10 pb-20">
+      <article class="rounded-2xl border border-border bg-white overflow-hidden shadow-[0_18px_55px_rgba(0,8,20,.06)]">
+        <div class="pt-9 px-8 pb-6 text-center">
+          <div class="checkmark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M10 25.5 20 35l19-22"/></svg>
+          </div>
+          <div class="eyebrow">TERIMA KASIH TELAH MENDAFTAR</div>
+          <h1 class="mt-2.5 mb-2 font-bold text-2xl lg:text-[32px] leading-tight tracking-tight text-text">Pendaftaran Diterima</h1>
+          <p class="lead">Data pendaftaran Anda telah tersimpan di server panitia dan menunggu pemeriksaan bukti pembayaran.</p>
+          <div class="regno-box">
+            <div class="lbl">NOMOR REGISTRASI ANDA</div>
+            <div class="val" id="regNo">—</div>
+          </div>
+          <div class="status"><span class="status-dot"></span> MENUNGGU VERIFIKASI PEMBAYARAN</div>
+        </div>
+
+        <div class="rp-notice">
+          <strong>Informasi penting</strong><br>
+          Simpan nomor registrasi di atas. Halaman ini merupakan tanda penerimaan data pendaftaran,
+          bukan bukti bahwa pembayaran telah terverifikasi atau tiket telah resmi diterbitkan.
+          Status akhir akan mengikuti hasil pemeriksaan panitia atas bukti pembayaran Anda.
+        </div>
+
+        <div class="missing" id="missingData">
+          Data pendaftaran tidak ditemukan pada sesi browser ini. Jika Anda baru saja menyelesaikan formulir,
+          pastikan halaman ini dibuka dari proses pendaftaran pada browser dan perangkat yang sama.
+        </div>
+
+        <section class="px-8 pb-7">
+          <div class="section-title"><span>RINGKASAN PENDAFTARAN</span><span class="ref" id="savedAt">TERSIMPAN —</span></div>
+          <div class="details">
+            <div class="item"><span>Nama Peserta</span><strong id="name">—</strong></div>
+            <div class="item"><span>Email</span><strong id="email">—</strong></div>
+            <div class="item"><span>WhatsApp</span><strong id="whatsapp">—</strong></div>
+            <div class="item"><span>Kategori Lari</span><strong id="category">—</strong></div>
+            <div class="item"><span>Tanggal Lahir</span><strong id="birth">—</strong></div>
+            <div class="item"><span>Usia Saat Event</span><strong id="age">—</strong></div>
+            <div class="item"><span>Ukuran Jersey</span><strong id="jersey">—</strong></div>
+            <div class="item"><span>Kota Domisili</span><strong id="city">—</strong></div>
+          </div>
+          <div class="payment">
+            <div class="payment-row"><span>Metode Pembayaran</span><strong>QRIS</strong></div>
+            <div class="payment-row"><span>Referensi Pembayaran</span><strong id="reference">—</strong></div>
+            <div class="payment-row"><span>Bukti Pembayaran</span><strong id="proof">—</strong></div>
+            <div class="payment-row"><span>Total Pembayaran</span><strong id="total">—</strong></div>
+            <div class="payment-row"><span>Status</span><strong>MENUNGGU VERIFIKASI</strong></div>
+          </div>
+        </section>
+
+        <div class="actions flex justify-center gap-3 flex-wrap px-8 pb-8">
+          <button class="rp-btn btn-secondary" type="button" onclick="window.print()">CETAK RINGKASAN</button>
+          <a class="rp-btn btn-primary" href="index.html">KEMBALI KE HALAMAN EVENT</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="contact" class="relative overflow-hidden rp-panel-brand mt-12 px-6 pt-10 pb-24 lg:pb-6">
+    <div aria-hidden="true" class="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 -bottom-10 leading-none whitespace-nowrap font-extrabold tracking-tight text-white/[0.08]" style="font-size:clamp(180px, 22vw, 280px)">Reg+</div>
+    <div class="relative max-w-7xl mx-auto flex flex-col gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-start">
+        <div class="max-w-sm">
+          <img alt="Reg+" loading="lazy" width="120" height="36" decoding="async" class="h-9 w-auto mb-3" src="assets/image/logo-regplus-white.png" />
+          <p class="text-sm leading-relaxed opacity-90">Reg+ adalah platform registrasi event terintegrasi dari Sisiplus by Katadata yang memudahkan proses pendaftaran, verifikasi, hingga pemantauan peserta secara real-time untuk berbagai kebutuhan event.</p>
+          <a href="https://www.instagram.com/sisiplusbykatadata" target="_blank" rel="noopener noreferrer" aria-label="Instagram Sisiplus by Katadata" class="mt-4 inline-flex items-center gap-2 text-sm opacity-85 hover:opacity-100 transition-opacity">
+            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle></svg>
+            @sisiplusbykatadata
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-8 md:gap-16">
+          <div>
+            <div class="text-sm font-bold mb-2.5">Informasi</div>
+            <ul class="flex flex-col gap-1.5 text-sm opacity-85">
+              <li><a class="hover:opacity-100 transition-opacity" href="index.html">Beranda</a></li>
+              <li><a class="hover:opacity-100 transition-opacity" href="index.html">Event</a></li>
+              <li><a class="hover:opacity-100 transition-opacity" href="index.html#tentang">Tentang Kami</a></li>
+              <li><a class="hover:opacity-100 transition-opacity" href="index.html#narahubung">Kontak</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="text-sm font-bold mb-2.5">Hubungi Kami</div>
+            <ul class="flex flex-col gap-1.5 text-sm opacity-85">
+              <li><a href="mailto:event@katadata.co.id" class="hover:opacity-100 transition-opacity">event@katadata.co.id</a></li>
+              <li><a href="tel:+6285946468669" class="hover:opacity-100 transition-opacity">+62 859 4646 8669</a></li>
+              <li class="leading-snug">Jl. Bulungan No.76, Kota<br />Jakarta Selatan 12130</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between gap-3 md:gap-8 pt-4 border-t border-white/15 text-xs opacity-85">
+        <div><a href="https://sisiplus.katadata.co.id/" target="_blank" rel="noopener noreferrer" class="hover:underline">© 2026 Sisiplus by Katadata. Hak cipta dilindungi undang-undang.</a></div>
+        <div class="md:text-right md:max-w-90 leading-relaxed">Kamu bisa angkat brand profile dan asosiasikan brand serta produk dengan flagship event kami.<br />Silakan hubungi <a href="mailto:event@katadata.co.id" class="font-semibold text-white hover:underline">event@katadata.co.id</a></div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+"use strict";
+(function () {
+  var STORAGE_KEY = "mnrunRegistrationSuccess";
+  function put(id, value) {
+    document.getElementById(id).textContent =
+      value === undefined || value === null || value === "" ? "—" : String(value);
+  }
+  var data = null;
+  try { var raw = sessionStorage.getItem(STORAGE_KEY); if (raw) data = JSON.parse(raw); }
+  catch (e) { data = null; }
+
+  if (!data) {
+    document.getElementById("missingData").style.display = "block";
+    document.querySelector(".regno-box").style.display = "none";
+    return;
+  }
+
+  var rupiah = function (v) {
+    return "Rp " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(Number(v) || 0);
+  };
+  var savedAt = data.savedAt ? new Date(data.savedAt) : null;
+  put("savedAt", savedAt ? ("TERSIMPAN " + savedAt.toLocaleString("id-ID")) : "TERSIMPAN");
+  put("regNo", data.registrationNo || "Akan muncul setelah sinkron database");
+  put("name", data.nama);
+  put("email", data.email);
+  put("whatsapp", data.whatsapp);
+  put("category", data.category);
+  put("birth", data.birth);
+  put("age", data.ageAtEvent ? data.ageAtEvent + " tahun" : "—");
+  put("jersey", data.jersey);
+  put("city", data.city);
+  put("reference", data.reference);
+  put("proof", data.proofUploaded ? "Sudah diunggah" : "Belum diunggah");
+  put("total", rupiah(data.total));
+})();
+</script>
+
+</body>
+</html>

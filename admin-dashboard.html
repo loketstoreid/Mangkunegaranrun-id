@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dashboard — Permata Bank MNRN 2027</title>
+<link rel="icon" href="assets/image/icon.png" sizes="87x71" type="image/png">
+
+<script src="supabase/config.js"></script>
+<script src="assets/vendor/js/supabase.min.js"></script>
+<script src="supabase/client.js"></script>
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <img alt="Regplus" src="assets/image/logo-regplus.png">
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">Permata Bank MNRN 2027</div>
+        <div class="brand-sub">Admin Dashboard</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="admin-chip" id="adminChip" title="Akun admin yang sedang login">
+        <span class="admin-avatar" id="adminAvatar">A</span>
+        <span class="admin-meta">
+          <span class="admin-email" id="adminEmail">…</span>
+          <span class="admin-role">ADMIN</span>
+        </span>
+      </div>
+      <button class="btn-logout" id="logoutButton" type="button">
+        Keluar
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="sidebar">
+    <div class="stat-card">
+      <div class="stat-label">Total Pendaftar</div>
+      <div class="stat-value" id="statTotal">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pembayaran Berhasil</div>
+      <div class="stat-value verified" id="statVerified">—</div>
+      <div class="stat-sub" id="statVerifiedAmount">Rp 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Menunggu Verifikasi</div>
+      <div class="stat-value pending" id="statPending">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pembayaran Ditolak</div>
+      <div class="stat-value rejected" id="statRejected">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Belum Membayar</div>
+      <div class="stat-value unpaid" id="statUnpaid">—</div>
+    </div>
+
+    <div class="filter-block">
+      <h3>Filter Status</h3>
+      <label class="filter-row"><input type="radio" name="filterStatus" value="all" checked> Semua</label>
+      <label class="filter-row"><input type="radio" name="filterStatus" value="pending"> Menunggu Verifikasi</label>
+      <label class="filter-row"><input type="radio" name="filterStatus" value="verified"> Pembayaran Berhasil</label>
+      <label class="filter-row"><input type="radio" name="filterStatus" value="rejected"> Pembayaran Ditolak</label>
+      <label class="filter-row"><input type="radio" name="filterStatus" value="unpaid"> Belum Membayar</label>
+    </div>
+
+    <div class="filter-block">
+      <h3>Filter Kategori</h3>
+      <label class="filter-row"><input type="radio" name="filterCat" value="all" checked> Semua Kategori</label>
+      <label class="filter-row"><input type="radio" name="filterCat" value="5K"> 5K</label>
+      <label class="filter-row"><input type="radio" name="filterCat" value="10K"> 10K</label>
+      <label class="filter-row"><input type="radio" name="filterCat" value="21K"> 21K (Half Marathon)</label>
+    </div>
+  </aside>
+
+  <section class="content">
+
+    <div class="content-header">
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Cari nama, email, WhatsApp, nomor registrasi, atau referensi…">
+      </div>
+      <button class="btn-refresh" id="refreshButton" type="button" title="Muat ulang data">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 4v6h-6M1 20v-6h6"/>
+          <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+        </svg>
+        <span>Muat Ulang</span>
+      </button>
+    </div>
+
+    <div class="state-box" id="loadingState">
+      <div class="state-spinner"></div>
+      <div class="state-text">Memuat data peserta…</div>
+    </div>
+
+    <div class="state-box state-error" id="errorState" style="display:none;">
+      <div class="state-icon">!</div>
+      <div class="state-text" id="errorStateText">Gagal memuat data.</div>
+      <button class="btn-retry" type="button" id="retryLoadButton">Coba Lagi</button>
+    </div>
+
+    <div class="state-box" id="emptyState" style="display:none;">
+      <div class="state-icon muted">∅</div>
+      <div class="state-text">Belum ada pendaftar yang sesuai dengan filter.</div>
+    </div>
+
+    <div class="table-wrap" id="tableWrap" style="display:none;">
+      <table class="ptable">
+        <thead>
+          <tr>
+            <th style="width:34px;">#</th>
+            <th>Nama Peserta</th>
+            <th>No. Registrasi</th>
+            <th>Kategori</th>
+            <th>WhatsApp</th>
+            <th>Total</th>
+            <th>Bukti Bayar</th>
+            <th>Status</th>
+            <th style="width:96px;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="participantTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="pagination" id="pagination" style="display:none;">
+      <button class="page-btn" id="prevPage" type="button">‹ Sebelumnya</button>
+      <span class="page-info" id="pageInfo">1 / 1</span>
+      <button class="page-btn" id="nextPage" type="button">Berikutnya ›</button>
+    </div>
+
+  </section>
+</main>
+
+<div class="modal-overlay" id="detailModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Tutup">&times;</button>
+
+    <div class="modal-header">
+      <div class="modal-tag">DETAIL PESERTA</div>
+      <h2 id="modalTitle">Nama Peserta</h2>
+      <div class="modal-meta">
+        <span id="modalRegNo" class="mono"></span>
+        <span class="dot">•</span>
+        <span id="modalStatus"></span>
+        <span class="dot">•</span>
+        <span id="modalCategory"></span>
+        <span class="dot">•</span>
+        <span id="modalRegistered"></span>
+      </div>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="modal-grid">
+        <div class="info-block">
+          <div class="info-label">Email</div>
+          <div class="info-value" id="modalEmail">—</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">WhatsApp</div>
+          <div class="info-value" id="modalWhatsapp">—</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Jenis Kelamin</div>
+          <div class="info-value" id="modalGender">—</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Tanggal Lahir</div>
+          <div class="info-value" id="modalBirth">—</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Kewarganegaraan</div>
+          <div class="info-value" id="modalNat">—</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Kota Domisili</div>
+          <div class="info-value" id="modalCity">—</div>
+        </div>
+        <div class="info-block info-block--full">
+          <div class="info-label">Alamat Lengkap</div>
+          <div class="info-value" id="modalAddress">—</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Ukuran Jersey</div>
+          <div class="info-value" id="modalJersey">—</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Total Pembayaran</div>
+          <div class="info-value" id="modalTotal">—</div>
+        </div>
+        <div class="info-block info-block--full">
+          <div class="info-label">Nomor Referensi Pembayaran</div>
+          <div class="info-value" id="modalRef">—</div>
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <div class="proof-head">
+          <h3>Bukti Pembayaran</h3>
+          <div class="proof-tools">
+            <button class="btn-zoom" id="zoomProof" type="button" style="display:none;" title="Perbesar gambar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>
+              </svg>
+              Perbesar
+            </button>
+            <button class="btn-download" id="downloadProof" type="button" style="display:none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              Unduh
+            </button>
+          </div>
+        </div>
+        <div class="proof-frame" id="proofFrame">
+          <div class="proof-placeholder" id="proofPlaceholder">Memuat bukti pembayaran…</div>
+          <img id="proofImage" alt="Bukti pembayaran" style="display:none;">
+        </div>
+        <div class="proof-error" id="proofError" style="display:none;">Bukti pembayaran tidak tersedia atau tidak dapat dimuat.</div>
+      </div>
+
+      <div class="status-block">
+        <h3>Status Pembayaran</h3>
+        <div class="status-actions">
+          <button class="btn-status btn-verified" data-status="verified" type="button">Verifikasi (Berhasil)</button>
+          <button class="btn-status btn-rejected" data-status="rejected" type="button">Tolak</button>
+          <button class="btn-status btn-pending"  data-status="pending"  type="button">Kembalikan ke Menunggu</button>
+        </div>
+        <div class="note-block">
+          <label for="adminNote">Catatan untuk peserta (wajib bila menolak):</label>
+          <textarea id="adminNote" class="note-input" rows="2"
+            placeholder="Contoh: nominal tidak sesuai, bukti tidak terbaca, tanggal transaksi tidak cocok…"></textarea>
+        </div>
+        <div class="status-note" id="statusNote"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup">&times;</button>
+  <img id="lightboxImage" alt="Bukti pembayaran (diperbesar)">
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="only light" />
+  <title>Permata Bank MNRN 2027</title>
+  <meta name="description" content="Permata Bank MNRN 2027 adalah ajang lari Mangkunegaran Run edisi 2027 di Kota Solo, sebagai bagian dari rangkaian peringatan Adeging Mangkunegaran ke-270, dengan Permata Bank sebagai sponsor utama." />
+  <meta property="og:title" content="Permata Bank MNRN 2027" />
+  <meta property="og:description" content="Permata Bank MNRN 2027 adalah ajang lari Mangkunegaran Run edisi 2027 di Kota Solo, sebagai bagian dari rangkaian peringatan Adeging Mangkunegaran ke-270, dengan Permata Bank sebagai sponsor utama." />
+  <meta property="og:image" content="assets/image/banner.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Permata Bank MNRN 2027" />
+  <meta name="twitter:description" content="Permata Bank MNRN 2027 adalah ajang lari Mangkunegaran Run edisi 2027 di Kota Solo, sebagai bagian dari rangkaian peringatan Adeging Mangkunegaran ke-270, dengan Permata Bank sebagai sponsor utama." />
+  <meta name="twitter:image" content="assets/image/banner.jpg" />
+  <link rel="icon" href="assets/image/icon.png" sizes="87x71" type="image/png" />
+
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script src="assets/vendor/js/tailwindcss.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#027ece',
+              hover: '#026baa',
+              dark: '#003456',
+              mid: '#004f82',
+              subtle: '#f0f1ff',
+              'subtle-2': '#d7edfc',
+            },
+            bg: {
+              DEFAULT: '#fff',
+              subtle: '#f7f9fd',
+              page: '#eef2f7',
+            },
+            border: {
+              DEFAULT: '#e5e7eb',
+              soft: '#ededed',
+              blue: '#dde5e9',
+              strong: '#d1d5db',
+            },
+            text: {
+              DEFAULT: '#060609',
+              muted: '#535a56',
+              'muted-2': '#6b7280',
+              subtle: '#99a1af',
+            },
+            success: '#059669',
+            danger: '#dc2626',
+            'surface-hover': '#f3f4f6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'monospace'],
+          },
+          spacing: {
+            '4.5': '1.125rem',
+            '5.5': '1.375rem',
+            '18': '4.5rem',
+          },
+          fontSize: {
+            '15px': '15px',
+          },
+          maxWidth: {
+            '7xl': '80rem',
+            '90': '22.5rem',
+          },
+          aspectRatio: {
+            '16/9': '16 / 9',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Status ketersediaan dan tombol pendaftaran tiket Regular */
+    .ticket-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 3px 9px;
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #15803d;
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+    .ticket-status-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34,197,94,.13), 0 0 8px rgba(34,197,94,.55);
+      animation: ticket-led 1.4s ease-in-out infinite alternate;
+    }
+    /* Harga dan tombol dibuat sama lebar agar sisi kanan terlihat rapi */
+    .ticket-action {
+      width: 104px;
+      flex: 0 0 104px;
+    }
+    .ticket-price {
+      display: block;
+      width: 100%;
+      text-align: right;
+    }
+    .ticket-register {
+      display: inline-flex;
+      width: 100%;
+      min-height: 34px;
+      box-sizing: border-box;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      border: 1px solid #1d4ed8;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 3px 9px rgba(37,99,235,.2);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .ticket-register:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 5px 13px rgba(37,99,235,.28);
+    }
+    .ticket-register:focus-visible {
+      outline: 3px solid rgba(59,130,246,.3);
+      outline-offset: 3px;
+    }
+    @keyframes ticket-led {
+      from { opacity: .65; box-shadow: 0 0 0 2px rgba(34,197,94,.1), 0 0 4px rgba(34,197,94,.35); }
+      to { opacity: 1; box-shadow: 0 0 0 4px rgba(34,197,94,.16), 0 0 10px rgba(34,197,94,.7); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticket-status-dot { animation: none; }
+    }
+  </style>
+
+</head>
+
+<body class="min-h-full flex flex-col bg-white text-gray-900">
+
+  <header class="relative lg:fixed lg:inset-x-0 lg:top-0 lg:z-50 bg-white border-b border-border-soft">
+    <nav class="max-w-[1240px] mx-auto h-14 lg:h-[68px] pl-4 pr-2 lg:px-6 flex items-center gap-2 lg:gap-7">
+
+      <a class="flex items-center shrink-0" aria-label="Regplus" href="index.html">
+        <img alt="Regplus" width="87" height="71" decoding="async" class="h-[34px] lg:h-10 w-auto" src="assets/image/logo-regplus.png" />
+      </a>
+
+      <form role="search" class="hidden lg:flex flex-1 max-w-[560px] h-11 pl-[18px] pr-1.5 items-center gap-2.5 bg-bg-subtle border border-border-blue rounded-full focus-within:bg-white focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(2,126,206,0.18)] transition-colors" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] text-text-muted shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" placeholder="Cari event, kota, atau penyelenggara" aria-label="Cari event, kota, atau penyelenggara" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-text placeholder:text-text-muted" value="" />
+        <button type="submit" class="h-8 px-3.5 rounded-full text-white text-[13px] font-medium bg-[linear-gradient(135deg,var(--color-brand-dark)_0%,var(--color-brand-mid)_47%,var(--color-brand)_82%)]">Cari</button>
+      </form>
+
+      <div class="ml-auto flex items-center gap-2 lg:gap-6">
+        <a aria-current="page" class="hidden lg:inline whitespace-nowrap text-[15px] font-medium transition-colors text-brand" href="index.html">Jelajahi Event</a>
+        <a class="hidden lg:inline whitespace-nowrap text-[15px] font-medium transition-colors text-text-muted-2 hover:text-text" href="#contact">Buat Event</a>
+        <span aria-hidden="true" class="hidden lg:block w-px h-6 bg-border"></span>
+        <span class="hidden lg:inline-flex">
+          <button type="button" aria-label="Switch language to English" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold uppercase tracking-wider border border-border-blue bg-white text-text-muted hover:border-brand hover:text-brand transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
+            <svg viewBox="0 0 20 20" fill="none" class="w-3.5 h-3.5" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"></circle><path d="M2 10h16M10 2c2.5 2.5 2.5 13 0 16M10 2c-2.5 2.5-2.5 13 0 16" stroke="currentColor" stroke-width="1.4"></path></svg>
+            ID
+          </button>
+        </span>
+
+        <button type="button" id="btn-menu-mobile" aria-expanded="false" aria-controls="menu-mobile" aria-label="Buka menu" class="lg:hidden inline-flex w-11 h-11 items-center justify-center rounded-full text-text hover:bg-bg-subtle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-[22px] h-[22px]" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="menu-mobile" aria-modal="true" role="dialog">
+    <div id="menu-mobile-backdrop" onclick="closeMobileMenu()"></div>
+    <div id="menu-mobile-panel">
+      <div class="flex items-center justify-between mb-2">
+        <img alt="Regplus" class="h-8 w-auto" src="assets/image/logo-regplus.png" />
+        <button type="button" onclick="closeMobileMenu()" aria-label="Tutup menu" class="p-1 text-text-muted hover:text-text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form role="search" class="flex h-11 pl-4 pr-1.5 items-center gap-2.5 bg-bg-subtle border border-border-blue rounded-full" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] text-text-muted shrink-0"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" placeholder="Cari event, kota, atau penyelenggara" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-text placeholder:text-text-muted" />
+      </form>
+      <a class="text-[15px] font-medium text-brand" href="index.html">Jelajahi Event</a>
+      <a class="text-[15px] font-medium text-text" href="#contact">Buat Event</a>
+      <a class="text-[15px] font-medium text-text" href="#bagian-tentang">Tentang Kami</a>
+      <a class="text-[15px] font-medium text-text" href="#bagian-narahubung">Kontak</a>
+      <button type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold uppercase tracking-wider border border-border-blue bg-white text-text-muted hover:border-brand hover:text-brand transition-colors w-fit">
+        <svg viewBox="0 0 20 20" fill="none" class="w-3.5 h-3.5"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"></circle><path d="M2 10h16M10 2c2.5 2.5 2.5 13 0 16M10 2c-2.5 2.5-2.5 13 0 16" stroke="currentColor" stroke-width="1.4"></path></svg>
+        ID
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-1 lg:pt-[69px]">
+
+    <div class="bg-white pb-24 lg:pb-20">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-5 lg:pt-8">
+
+        <div class="lg:hidden relative">
+          <div class="flex snap-x snap-mandatory overflow-x-auto scrollbar-hide rounded-2xl">
+            <div class="relative aspect-video w-full shrink-0 snap-center bg-bg-subtle">
+              <img alt="" aria-hidden="true" loading="lazy" decoding="async" class="scale-110 object-cover blur-2xl absolute inset-0 w-full h-full" src="assets/image/banner.jpg" />
+              <img alt="Permata Bank MNRN 2027" decoding="async" class="object-contain absolute inset-0 w-full h-full" src="assets/image/banner.jpg" />
+            </div>
+          </div>
+        </div>
+        <div class="hidden lg:block relative">
+          <button type="button" id="btn-open-photo" class="relative block w-full text-left">
+            <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-bg-subtle">
+              <img alt="" aria-hidden="true" loading="lazy" decoding="async" class="scale-110 object-cover blur-2xl absolute inset-0 w-full h-full" src="assets/image/banner.jpg" />
+              <img alt="Permata Bank MNRN 2027" decoding="async" class="object-contain absolute inset-0 w-full h-full" src="assets/image/banner.jpg" />
+            </div>
+          </button>
+        </div>
+
+        <nav aria-label="Bagian halaman" class="sticky top-0 lg:top-[69px] z-30 mt-5 lg:mt-6 bg-white/95 backdrop-blur">
+          <ul class="max-w-7xl mx-auto px-5 lg:px-8 -mx-5 lg:-mx-8 flex gap-7 whitespace-nowrap text-sm overflow-x-auto scrollbar-hide border-b border-border">
+            <li><a href="#bagian-ringkasan" data-anchor="bagian-ringkasan" class="anchor-nav-link active">Ringkasan</a></li>
+            <li><a href="#bagian-highlights-0" data-anchor="bagian-highlights-0" class="anchor-nav-link">Kenapa harus ikut?</a></li>
+            <li><a href="#bagian-faq-1" data-anchor="bagian-faq-1" class="anchor-nav-link">Pertanyaan yang sering diajukan</a></li>
+            <li><a href="#bagian-facilities-2" data-anchor="bagian-facilities-2" class="anchor-nav-link">Fasilitas</a></li>
+            <li><a href="#bagian-narahubung" data-anchor="bagian-narahubung" class="anchor-nav-link">Narahubung</a></li>
+          </ul>
+        </nav>
+
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-6 lg:pt-10 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-10 items-start">
+
+          <main class="min-w-0 flex flex-col gap-10">
+
+            <section id="bagian-ringkasan" class="scroll-mt-16 lg:scroll-mt-36 flex flex-col gap-5">
+              <ul class="flex flex-wrap gap-2">
+                <li class="rounded-full px-3 py-1 text-sm bg-brand text-white">Olahraga</li>
+                <li class="rounded-full px-3 py-1 text-sm bg-bg-subtle text-text">Tatap muka</li>
+              </ul>
+              <h1 class="font-bold text-2xl lg:text-[32px] leading-tight tracking-tight text-text">Permata Bank MNRN 2027</h1>
+              <div class="flex items-center gap-3">
+                <span class="relative grid place-items-center size-11 shrink-0 overflow-hidden rounded-full border border-border bg-bg-subtle font-bold text-text-muted">M</span>
+                <span class="flex flex-col min-w-0">
+                  <span class="text-sm text-text-muted">Diselenggarakan oleh</span>
+                  <a class="font-semibold text-text hover:text-brand truncate" href="#organizer">Mangkunegaran, Katadata, dan Yayasan DNC</a>
+                </span>
+              </div>
+
+              <div class="lg:hidden">
+                <div class="lg:hidden mt-5 flex flex-col items-center gap-2">
+                  <a href="form.html" class="w-full h-12 px-5 rounded-full inline-flex items-center justify-center font-bold text-sm tracking-tight bg-brand text-white hover:bg-brand-hover">Daftar Sekarang</a>
+                  <button type="button" id="btn-invite-mobile" class="text-sm font-medium text-brand underline underline-offset-4">Punya kode undangan?</button>
+                </div>
+
+                <div id="mobile-cta-bar" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t border-border-blue shadow-[0_-4px_20px_-8px_rgba(0,8,153,0.12)] pb-[env(safe-area-inset-bottom)] transition-transform duration-200 ease-out translate-y-full pointer-events-none" aria-hidden="true">
+                  <div class="px-5 pt-3 pb-3 flex flex-col gap-1.5">
+                    <a href="form.html" class="w-full h-12 px-5 rounded-full inline-flex items-center justify-center font-bold text-sm tracking-tight bg-brand text-white hover:bg-brand-hover">Daftar Sekarang</a>
+                  </div>
+                </div>
+                <div class="relative">
+                  <button type="button" id="btn-share-mobile" class="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 h-10 text-sm font-semibold text-text hover:bg-bg-subtle w-full mt-3">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"></path></svg>
+                    Bagikan
+                  </button>
+                  <div id="share-menu-mobile" class="share-menu"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="flex gap-4 rounded-2xl bg-bg-subtle p-5">
+                  <span class="grid place-items-center size-10 shrink-0 rounded-lg bg-white text-brand">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+                  </span>
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-text-muted">Tanggal</span>
+                    <span class="font-semibold text-text">18 April 2027</span>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Permata+Bank+MNRN+2027&dates=20270418%2F20270419&ctz=Asia%2FJakarta&location=Jl.+Ronggowarsito%2C+Keprabon%2C+Banjarsari%2C+Surakarta%2C+Jawa+Tengah" target="_blank" rel="noopener noreferrer" class="text-sm text-brand hover:underline w-fit">Tambah ke kalender</a>
+                  </div>
+                </div>
+                <div class="flex gap-4 rounded-2xl bg-bg-subtle p-5">
+                  <span class="grid place-items-center size-10 shrink-0 rounded-lg bg-white text-brand">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  </span>
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-text-muted">Lokasi</span>
+                    <span class="font-semibold text-text">Solo, Jawa Tengah</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="bagian-tentang" class="scroll-mt-16 lg:scroll-mt-36">
+              <h2 class="font-bold text-[22px] leading-7 tracking-tighter text-text mb-4">Tentang event</h2>
+              <div class="flex flex-col gap-5">
+                <div class="prose prose-sm max-w-none text-base leading-6 tracking-tighter text-text-muted">
+                  <p>Permata Bank MNRN 2027 adalah ajang lari Mangkunegaran Run edisi 2027 di Kota Solo, sebagai bagian dari rangkaian peringatan Adeging Mangkunegaran ke-270, dengan Permata Bank sebagai sponsor utama.</p>
+                  <p><br /></p>
+                  <p>Berlari dari Stadion Manahan menuju Pura Mangkunegaran, para pelari diajak merasakan perjalanan pulang ke jantung budaya Kota Solo, sembari menikmati warisan sejarah, budaya Jawa, dan keramahan kotanya.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="flex flex-col gap-4">
+              <div class="flex items-baseline justify-between gap-3">
+                <h2 class="font-bold text-[22px] leading-7 tracking-tighter text-text">Tiket</h2>
+                <span class="text-sm text-text-muted">6 jenis tiket</span>
+              </div>
+              <div class="flex flex-col gap-3">
+
+                <details open class="group/kel rounded-xl bg-bg-subtle px-4">
+                  <summary class="list-none cursor-pointer pt-4 pb-3 flex items-center justify-between gap-3 text-sm text-text-muted [&::-webkit-details-marker]:hidden">
+                    <span class="min-w-0 font-medium text-text">Early Bird Permata Bank (Diskon 20%)</span>
+                    <svg aria-hidden="true" viewBox="0 0 20 20" class="shrink-0 size-4.5 transition-transform group-open/kel:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"></path></svg>
+                  </summary>
+                  <ul>
+
+                    <li class="flex gap-3 pb-4 pt-4">
+                      <span class="grid place-items-center size-8 shrink-0 rounded-full border-2 bg-white border-border-strong text-text-subtle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"></path></svg>
+                      </span>
+                      <div class="group min-w-0 flex-1 flex flex-col">
+                        <span class="font-medium py-1 leading-6 text-text-muted">5K</span>
+                        <p class="mt-0.5 text-sm leading-6 text-text-muted whitespace-pre-line">*Permata Kartu Kredit (seluruh jenis kartu, kecuali Permata KKI) atau Permata Debit Plus (kecuali kartu berlogo GPN).</p>
+                        <span class="mt-1 flex items-center gap-1.5 text-xs text-text-muted">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                          Penjualan berakhir 13 Des 2026 · 00.00 WIB
+                        </span>
+                        <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                          <span class="inline-flex items-center rounded-full border border-brand/40 px-2.5 py-0.5 text-xs font-medium text-brand">Usia 12 tahun ke atas pada hari acara</span>
+                        </div>
+                        <span class="mt-2 sm:hidden">
+                          <span class="shrink-0 px-2.5 py-0.5 rounded-lg border border-border bg-white text-text-muted text-xs font-medium whitespace-nowrap">Terjual habis</span>
+                        </span>
+                      </div>
+                      <div class="shrink-0 flex flex-col items-end gap-1 text-right">
+                        <span class="font-medium py-1 leading-6 tabular-nums whitespace-nowrap text-text-muted">Rp 280.000</span>
+                        <span class="hidden sm:contents">
+                          <span class="shrink-0 px-2.5 py-0.5 rounded-lg border border-border bg-white text-text-muted text-xs font-medium whitespace-nowrap">Terjual habis</span>
+                        </span>
+                      </div>
+                    </li>
+
+                    <li class="flex gap-3 pb-4 pt-3 border-t border-border">
+                      <span class="grid place-items-center size-8 shrink-0 rounded-full border-2 bg-white border-border-strong text-text-subtle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"></path></svg>
+                      </span>
+                      <div class="group min-w-0 flex-1 flex flex-col">
+                        <span class="font-medium py-1 leading-6 text-text-muted">10K</span>
+                        <p class="mt-0.5 text-sm leading-6 text-text-muted whitespace-pre-line">*Permata Kartu Kredit (seluruh jenis kartu, kecuali Permata KKI) atau Permata Debit Plus (kecuali kartu berlogo GPN).</p>
+                        <span class="mt-1 flex items-center gap-1.5 text-xs text-text-muted">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                          Penjualan berakhir 13 Des 2026 · 00.00 WIB
+                        </span>
+                        <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                          <span class="inline-flex items-center rounded-full border border-brand/40 px-2.5 py-0.5 text-xs font-medium text-brand">Usia 14 tahun ke atas pada hari acara</span>
+                        </div>
+                        <span class="mt-2 sm:hidden">
+                          <span class="shrink-0 px-2.5 py-0.5 rounded-lg border border-border bg-white text-text-muted text-xs font-medium whitespace-nowrap">Terjual habis</span>
+                        </span>
+                      </div>
+                      <div class="shrink-0 flex flex-col items-end gap-1 text-right">
+                        <span class="font-medium py-1 leading-6 tabular-nums whitespace-nowrap text-text-muted">Rp 360.000</span>
+                        <span class="hidden sm:contents">
+                          <span class="shrink-0 px-2.5 py-0.5 rounded-lg border border-border bg-white text-text-muted text-xs font-medium whitespace-nowrap">Terjual habis</span>
+                        </span>
+                      </div>
+                    </li>
+
+                    <li class="flex gap-3 pb-4 pt-3 border-t border-border">
+                      <span class="grid place-items-center size-8 shrink-0 rounded-full border-2 bg-white border-border-strong text-text-subtle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"></path></svg>
+                      </span>
+                      <div class="group min-w-0 flex-1 flex flex-col">
+                        <span class="font-medium py-1 leading-6 text-text-muted">21K (Half Marathon)</span>
+                        <p class="mt-0.5 text-sm leading-6 text-text-muted whitespace-pre-line">*Permata Kartu Kredit (seluruh jenis kartu, kecuali Permata KKI) atau Permata Debit Plus (kecuali kartu berlogo GPN).</p>
+                        <span class="mt-1 flex items-center gap-1.5 text-xs text-text-muted">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                          Penjualan berakhir 13 Des 2026 · 00.00 WIB
+                        </span>
+                        <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                          <span class="inline-flex items-center rounded-full border border-brand/40 px-2.5 py-0.5 text-xs font-medium text-brand">Usia 16 tahun ke atas pada hari acara</span>
+                        </div>
+                        <span class="mt-2 sm:hidden">
+                          <span class="shrink-0 px-2.5 py-0.5 rounded-lg border border-border bg-white text-text-muted text-xs font-medium whitespace-nowrap">Terjual habis</span>
+                        </span>
+                      </div>
+                      <div class="shrink-0 flex flex-col items-end gap-1 text-right">
+                        <span class="font-medium py-1 leading-6 tabular-nums whitespace-nowrap text-text-muted">Rp 520.000</span>
+                        <span class="hidden sm:contents">
+                          <span class="shrink-0 px-2.5 py-0.5 rounded-lg border border-border bg-white text-text-muted text-xs font-medium whitespace-nowrap">Terjual habis</span>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </details>
+
+                <details open class="group/kel rounded-xl bg-bg-subtle px-4">
+                  <summary class="list-none cursor-pointer pt-4 pb-3 flex items-center justify-between gap-3 text-sm text-text-muted [&::-webkit-details-marker]:hidden">
+                    <span class="min-w-0 font-medium text-text">Regular</span>
+                    <svg aria-hidden="true" viewBox="0 0 20 20" class="shrink-0 size-4.5 transition-transform group-open/kel:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"></path></svg>
+                  </summary>
+                  <ul>
+
+                    <li class="flex gap-3 pb-4 pt-4">
+                      <span class="grid place-items-center size-8 shrink-0 rounded-full border-2 bg-white border-border-strong text-text-subtle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"></path></svg>
+                      </span>
+                      <div class="group min-w-0 flex-1 flex flex-col">
+                        <span class="font-medium py-1 leading-6 text-text-muted">5K</span>
+                        <span class="ticket-status mt-1"><span class="ticket-status-dot"></span>Tersedia</span>
+                        <p class="mt-0.5 text-sm leading-6 text-text-muted whitespace-pre-line line-clamp-2 group-has-checked:line-clamp-none">*Permata Kartu Kredit (seluruh jenis kartu, kecuali Permata KKI), Permata Debit Plus (kecuali kartu berlogo GPN) maupun Virtual Account (VA) Permata Bank, dengan memilih metode realtime online (Bukan BI FAST).</p>
+                        <label class="mt-0.5 w-fit cursor-pointer text-sm text-brand hover:underline">
+                          <input type="checkbox" class="sr-only" />
+                          <span class="group-has-checked:hidden">Selengkapnya</span>
+                          <span class="hidden group-has-checked:inline">Tutup</span>
+                        </label>
+                        <span class="mt-1 flex items-center gap-1.5 text-xs text-text-muted">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                          Penjualan berakhir 18 Des 2026 · 18.00 WIB
+                        </span>
+                        <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                          <span class="inline-flex items-center rounded-full border border-brand/40 px-2.5 py-0.5 text-xs font-medium text-brand">Usia 12 tahun ke atas pada hari acara</span>
+                        </div>
+                      </div>
+                      <div class="ticket-action shrink-0 flex flex-col items-stretch gap-1 text-right">
+                        <span class="ticket-price font-medium py-1 leading-6 tabular-nums whitespace-nowrap text-text-muted">Rp 350.000</span>
+                        <a href="form.html?category=5K" class="ticket-register">Daftar</a>
+                      </div>
+                    </li>
+
+                    <li class="flex gap-3 pb-4 pt-3 border-t border-border">
+                      <span class="grid place-items-center size-8 shrink-0 rounded-full border-2 bg-white border-border-strong text-text-subtle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"></path></svg>
+                      </span>
+                      <div class="group min-w-0 flex-1 flex flex-col">
+                        <span class="font-medium py-1 leading-6 text-text-muted">10K</span>
+                        <span class="ticket-status mt-1"><span class="ticket-status-dot"></span>Tersedia</span>
+                        <p class="mt-0.5 text-sm leading-6 text-text-muted whitespace-pre-line line-clamp-2 group-has-checked:line-clamp-none">*Permata Kartu Kredit (seluruh jenis kartu, kecuali Permata KKI), Permata Debit Plus (kecuali kartu berlogo GPN) maupun Virtual Account (VA) Permata Bank, dengan memilih metode realtime online (Bukan BI FAST).</p>
+                        <label class="mt-0.5 w-fit cursor-pointer text-sm text-brand hover:underline">
+                          <input type="checkbox" class="sr-only" />
+                          <span class="group-has-checked:hidden">Selengkapnya</span>
+                          <span class="hidden group-has-checked:inline">Tutup</span>
+                        </label>
+                        <span class="mt-1 flex items-center gap-1.5 text-xs text-text-muted">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                          Penjualan berakhir 18 Des 2026 · 18.00 WIB
+                        </span>
+                        <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                          <span class="inline-flex items-center rounded-full border border-brand/40 px-2.5 py-0.5 text-xs font-medium text-brand">Usia 14 tahun ke atas pada hari acara</span>
+                        </div>
+                      </div>
+                      <div class="ticket-action shrink-0 flex flex-col items-stretch gap-1 text-right">
+                        <span class="ticket-price font-medium py-1 leading-6 tabular-nums whitespace-nowrap text-text-muted">Rp 450.000</span>
+                        <a href="form.html?category=10K" class="ticket-register">Daftar</a>
+                      </div>
+                    </li>
+
+                    <li class="flex gap-3 pb-4 pt-3 border-t border-border">
+                      <span class="grid place-items-center size-8 shrink-0 rounded-full border-2 bg-white border-border-strong text-text-subtle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"></path></svg>
+                      </span>
+                      <div class="group min-w-0 flex-1 flex flex-col">
+                        <span class="font-medium py-1 leading-6 text-text-muted">21K (Half Marathon)</span>
+                        <span class="ticket-status mt-1"><span class="ticket-status-dot"></span>Tersedia</span>
+                        <p class="mt-0.5 text-sm leading-6 text-text-muted whitespace-pre-line line-clamp-2 group-has-checked:line-clamp-none">*Permata Kartu Kredit (seluruh jenis kartu, kecuali Permata KKI), Permata Debit Plus (kecuali kartu berlogo GPN) maupun Virtual Account (VA) Permata Bank, dengan memilih metode realtime online (Bukan BI FAST).</p>
+                        <label class="mt-0.5 w-fit cursor-pointer text-sm text-brand hover:underline">
+                          <input type="checkbox" class="sr-only" />
+                          <span class="group-has-checked:hidden">Selengkapnya</span>
+                          <span class="hidden group-has-checked:inline">Tutup</span>
+                        </label>
+                        <span class="mt-1 flex items-center gap-1.5 text-xs text-text-muted">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                          Penjualan berakhir 18 Des 2026 · 18.00 WIB
+                        </span>
+                        <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                          <span class="inline-flex items-center rounded-full border border-brand/40 px-2.5 py-0.5 text-xs font-medium text-brand">Usia 16 tahun ke atas pada hari acara</span>
+                        </div>
+                      </div>
+                      <div class="ticket-action shrink-0 flex flex-col items-stretch gap-1 text-right">
+                        <span class="ticket-price font-medium py-1 leading-6 tabular-nums whitespace-nowrap text-text-muted">Rp 650.000</span>
+                        <a href="form.html?category=21K" class="ticket-register">Daftar</a>
+                      </div>
+                    </li>
+                  </ul>
+                </details>
+              </div>
+            </section>
+
+            <div class="flex flex-col gap-10">
+
+              <section id="bagian-highlights-0" class="scroll-mt-16 lg:scroll-mt-36">
+                <h2 class="font-bold text-[22px] leading-7 tracking-tighter text-text mb-4">Kenapa harus ikut?</h2>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <li class="rounded-2xl border border-border p-5 flex flex-col gap-2">
+                    <span class="grid place-items-center size-10 rounded-lg bg-bg-subtle text-brand mb-1">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>
+                    </span>
+                    <span class="font-semibold text-text">Rute Heritage Solo</span>
+                    <span class="text-sm leading-6 text-text-muted">Start di Stadion Manahan, finish di Pura Mangkunegaran, melintasi kawasan bersejarah Kota Solo.</span>
+                  </li>
+                  <li class="rounded-2xl border border-border p-5 flex flex-col gap-2">
+                    <span class="grid place-items-center size-10 rounded-lg bg-bg-subtle text-brand mb-1">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </span>
+                    <span class="font-semibold text-text">Bagian dari 270 tahun Mangkunegaran</span>
+                    <span class="text-sm leading-6 text-text-muted">Berlari di tahun istimewa peringatan Adeging Mangkunegaran ke-270.</span>
+                  </li>
+                  <li class="rounded-2xl border border-border p-5 flex flex-col gap-2">
+                    <span class="grid place-items-center size-10 rounded-lg bg-bg-subtle text-brand mb-1">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                    </span>
+                    <span class="font-semibold text-text">Menghidupkan Kota Solo</span>
+                    <span class="text-sm leading-6 text-text-muted">Mengaktivasi berbagai ruang publik melalui kolaborasi brand, tenant, dan komunitas dalam rangkaian perayaan Adeging Mangkunegaran ke-270.</span>
+                  </li>
+                  <li class="rounded-2xl border border-border p-5 flex flex-col gap-2">
+                    <span class="grid place-items-center size-10 rounded-lg bg-bg-subtle text-brand mb-1">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+                    </span>
+                    <span class="font-semibold text-text">Kuliner &amp; UMKM</span>
+                    <span class="text-sm leading-6 text-text-muted">Jelajahi ragam kuliner khas Kota Solo dari UMKM lokal di MakaNMakaN.</span>
+                  </li>
+                </ul>
+              </section>
+
+              <section id="bagian-faq-1" class="scroll-mt-16 lg:scroll-mt-36">
+                <h2 class="font-bold text-[22px] leading-7 tracking-tighter text-text mb-4">Pertanyaan yang sering diajukan</h2>
+                <div class="rounded-2xl border border-border bg-white divide-y divide-border">
+                  <details class="group px-5 py-4" open>
+                    <summary class="cursor-pointer list-none font-semibold text-sm text-text marker:hidden flex items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                      Kapan Permata Bank MNRN 2027 diselenggarakan?
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <p class="mt-3 text-sm leading-6 text-text-muted whitespace-pre-line">Minggu, 18 April 2027 di Kota Solo, Jawa Tengah.</p>
+                  </details>
+                  <details class="group px-5 py-4">
+                    <summary class="cursor-pointer list-none font-semibold text-sm text-text marker:hidden flex items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                      Kapan registrasi dibuka?
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <p class="mt-3 text-sm leading-6 text-text-muted whitespace-pre-line">Early Bird Permata Bank (Diskon 20%) pada Senin, 7-13 Desember 2026: Pembayaran menggunakan Permata Kartu Kredit (kecuali Permata KKI) atau Permata Debit Plus (kecuali kartu berlogo GPN).
+
+Regular pada Senin, 14 Desember 2026: Pembayaran menggunakan Permata Kartu Kredit (seluruh jenis kartu, kecuali Permata KKI), Permata Debit Plus (kecuali kartu berlogo GPN) maupun Virtual Account (VA) Permata Bank, dengan memilih metode realtime online (Bukan BI FAST).</p>
+                  </details>
+                  <details class="group px-5 py-4">
+                    <summary class="cursor-pointer list-none font-semibold text-sm text-text marker:hidden flex items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                      Berapa orang yang bisa didaftarkan dengan satu email?
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <p class="mt-3 text-sm leading-6 text-text-muted whitespace-pre-line">Satu (1) email hanya dapat digunakan untuk mendaftarkan satu (1) orang.</p>
+                  </details>
+                  <details class="group px-5 py-4">
+                    <summary class="cursor-pointer list-none font-semibold text-sm text-text marker:hidden flex items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                      Di mana lokasi start dan finish?
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <p class="mt-3 text-sm leading-6 text-text-muted whitespace-pre-line">Start berlokasi di Stadion Manahan, sementara garis finish berada di Pura Mangkunegaran, Kota Solo.</p>
+                  </details>
+                  <details class="group px-5 py-4">
+                    <summary class="cursor-pointer list-none font-semibold text-sm text-text marker:hidden flex items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                      Bisakah slot saya dialihkan ke orang lain?
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <p class="mt-3 text-sm leading-6 text-text-muted whitespace-pre-line">Tidak. Peserta tidak dapat digantikan oleh orang lain.</p>
+                  </details>
+                  <details class="group px-5 py-4">
+                    <summary class="cursor-pointer list-none font-semibold text-sm text-text marker:hidden flex items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                      Jika saya batal ikut, apakah biaya bisa dikembalikan?
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <p class="mt-3 text-sm leading-6 text-text-muted whitespace-pre-line">Tidak. Biaya pendaftaran yang telah dibayarkan tidak dapat dikembalikan atas pembatalan dari pihak peserta.
+
+Pengecualian berlaku apabila terjadi pembatalan acara oleh pihak penyelenggara atau terdapat kendala teknis pembayaran yang telah terverifikasi (seperti pendebitan ganda), sesuai dengan ketentuan yang berlaku.</p>
+                  </details>
+                </div>
+              </section>
+
+              <section id="bagian-facilities-2" class="scroll-mt-16 lg:scroll-mt-36">
+                <h2 class="font-bold text-[22px] leading-7 tracking-tighter text-text mb-4">Fasilitas</h2>
+                <ul class="flex flex-wrap gap-2.5">
+                  <li class="flex items-center gap-2 rounded-lg bg-bg-subtle px-4 py-2.5 font-semibold text-sm text-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>
+                    Water Station Setiap 2,5 km
+                  </li>
+                  <li class="flex items-center gap-2 rounded-lg bg-bg-subtle px-4 py-2.5 font-semibold text-sm text-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"></path></svg>
+                    Tim Medis
+                  </li>
+                  <li class="flex items-center gap-2 rounded-lg bg-bg-subtle px-4 py-2.5 font-semibold text-sm text-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><circle cx="12" cy="4.5" r="2"></circle><path d="M12 7.5v6M9 22l3-8.5 3 8.5M8 10h8"></path></svg>
+                    Toilet Portabel
+                  </li>
+                  <li class="flex items-center gap-2 rounded-lg bg-bg-subtle px-4 py-2.5 font-semibold text-sm text-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"></path></svg>
+                    Penitipan Barang
+                  </li>
+                  <li class="flex items-center gap-2 rounded-lg bg-bg-subtle px-4 py-2.5 font-semibold text-sm text-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.4 10.5 16 6.5c-.3-.4-.8-.5-1.3-.5H9.3c-.5 0-1 .1-1.3.5l-2.4 4-2.1.6C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2M9 17h6"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>
+                    Area Parkir
+                  </li>
+                  <li class="flex items-center gap-2 rounded-lg bg-bg-subtle px-4 py-2.5 font-semibold text-sm text-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"></path></svg>
+                    Asuransi
+                  </li>
+                  <li class="flex items-center gap-2 rounded-lg bg-bg-subtle px-4 py-2.5 font-semibold text-sm text-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"></path></svg>
+                    Ambulance
+                  </li>
+                  <li class="flex items-center gap-2 rounded-lg bg-bg-subtle px-4 py-2.5 font-semibold text-sm text-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M8 6v6"></path><path d="M15 6v6"></path><path d="M2 12h19.6"></path><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path><circle cx="7" cy="18" r="2"></circle><path d="M9 18h5"></path><circle cx="16" cy="18" r="2"></circle></svg>
+                    Bus Shuttle
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+            <section class="scroll-mt-16 lg:scroll-mt-36">
+              <h2 class="font-bold text-[22px] leading-7 tracking-tighter text-text mb-4">Kebijakan tiket</h2>
+              <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <li class="rounded-xl bg-bg-subtle p-4 flex flex-col gap-1">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand mb-1" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"></path></svg>
+                  <span class="text-xs text-text-muted">Refund</span>
+                  <span class="font-semibold text-sm text-text">Tidak bisa refund</span>
+                </li>
+                <li class="rounded-xl bg-bg-subtle p-4 flex flex-col gap-1">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand mb-1" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"></path></svg>
+                  <span class="text-xs text-text-muted">Zona waktu</span>
+                  <span class="font-semibold text-sm text-text">Asia/Jakarta (WIB)</span>
+                </li>
+              </ul>
+            </section>
+
+            <section id="bagian-narahubung" class="scroll-mt-16 lg:scroll-mt-36">
+              <h2 class="font-bold text-[22px] leading-7 tracking-tighter text-text mb-4">Narahubung</h2>
+              <div class="rounded-2xl border border-border p-5 flex flex-col gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="grid place-items-center size-10 shrink-0 rounded-full bg-brand-subtle-2 font-bold text-brand-dark">A</span>
+                  <span class="flex flex-col min-w-0">
+                    <span class="font-semibold text-text truncate">Admin</span>
+                    <span class="text-sm text-text-muted">Hubungi untuk pertanyaan seputar event ini</span>
+                  </span>
+                </div>
+                <div class="grid gap-2.5 sm:grid-cols-2">
+                  <a href="mailto:markom@katadata.co.id" class="flex items-center gap-3 rounded-xl border border-border px-4 py-3 text-text hover:border-brand hover:text-brand transition-colors min-w-0">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    <span class="truncate">markom@katadata.co.id</span>
+                  </a>
+                  <a href="tel:081994335664" class="flex items-center gap-3 rounded-xl border border-border px-4 py-3 text-text hover:border-brand hover:text-brand transition-colors min-w-0">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span class="truncate">081994335664</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <section class="border-t border-border-blue pt-6">
+              <p class="text-[11px] leading-relaxed text-text-muted text-center">PT Bank Permata Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan dan Bank Indonesia serta merupakan peserta penjaminan LPS.</p>
+            </section>
+          </main>
+
+          <aside class="hidden lg:flex flex-col gap-4 lg:sticky lg:top-36 self-start">
+
+            <div class="rounded-2xl border border-border bg-white p-5 flex flex-col gap-4">
+              <div class="relative aspect-video overflow-hidden rounded-xl bg-bg-subtle">
+                <img alt="" aria-hidden="true" loading="lazy" decoding="async" class="scale-110 object-cover blur-2xl absolute inset-0 w-full h-full" src="assets/image/banner.jpg" />
+                <img alt="Permata Bank MNRN 2027" loading="lazy" decoding="async" class="object-contain absolute inset-0 w-full h-full" src="assets/image/banner.jpg" />
+              </div>
+              <div class="flex flex-col gap-2.5 text-text">
+                <span class="flex items-center gap-3">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+                  18 April 2027
+                </span>
+                <span class="flex items-center gap-3">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4.5 text-brand shrink-0" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  Solo, Jawa Tengah
+                </span>
+              </div>
+              <a href="form.html" class="w-full h-12 px-6 rounded-full inline-flex items-center justify-center font-bold text-sm tracking-tight bg-brand text-white hover:bg-brand-hover">Daftar Sekarang</a>
+              <button type="button" id="btn-invite-desktop" class="self-center text-xs font-medium text-brand hover:underline underline-offset-4">Punya kode undangan?</button>
+              <div class="relative">
+                <button type="button" id="btn-share-desktop" class="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 h-10 text-sm font-semibold text-text hover:bg-bg-subtle w-full">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"></path></svg>
+                  Bagikan
+                </button>
+                <div id="share-menu-desktop" class="share-menu"></div>
+              </div>
+              <div class="border-t border-border pt-4">
+                <div class="text-xs text-text-muted mb-2">Metode pembayaran</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-border bg-bg-subtle text-xs font-semibold text-text">
+                    <img alt="Permata Virtual Account" loading="lazy" width="20" height="20" decoding="async" class="object-contain h-5 w-auto" src="assets/image/va_permata.svg" />
+                    Permata Virtual Account
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-border bg-bg-subtle text-xs font-semibold text-text">
+                    <img alt="Kartu Kredit/Debit Permata" loading="lazy" width="20" height="20" decoding="async" class="object-contain h-5 w-auto" src="assets/image/credit_card.png" />
+                    Kartu Kredit/Debit Permata
+                  </span>
+                </div>
+                <p class="text-[11px] leading-relaxed text-text-muted mt-3">PT Bank Permata Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan dan Bank Indonesia serta merupakan peserta penjaminan LPS.</p>
+              </div>
+            </div>
+
+            <div id="organizer" class="rounded-2xl border border-border bg-white p-5">
+              <div class="flex items-center gap-3">
+                <span class="relative grid place-items-center size-11 shrink-0 overflow-hidden rounded-full border border-border bg-bg-subtle font-bold text-text-muted">M</span>
+                <span class="flex flex-col min-w-0">
+                  <span class="text-sm text-text-muted">Diselenggarakan oleh</span>
+                  <a class="font-semibold text-text hover:text-brand truncate" href="#organizer">Mangkunegaran, Katadata, dan Yayasan DNC</a>
+                </span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact" class="relative overflow-hidden rp-panel-brand mt-12 px-6 pt-10 pb-24 lg:pb-6">
+    <div aria-hidden="true" class="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 -bottom-10 leading-none whitespace-nowrap font-extrabold tracking-tight text-white/[0.08]" style="font-size:clamp(180px, 22vw, 280px)">Reg+</div>
+    <div class="relative max-w-7xl mx-auto flex flex-col gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-start">
+        <div class="max-w-sm">
+          <img alt="Reg+" loading="lazy" width="120" height="36" decoding="async" class="h-9 w-auto mb-3" src="assets/image/logo-regplus-white.png" />
+          <p class="text-sm leading-relaxed opacity-90">Reg+ adalah platform registrasi event terintegrasi dari Sisiplus by Katadata yang memudahkan proses pendaftaran, verifikasi, hingga pemantauan peserta secara real-time untuk berbagai kebutuhan event.</p>
+          <a href="https://www.instagram.com/sisiplusbykatadata" target="_blank" rel="noopener noreferrer" aria-label="Instagram Sisiplus by Katadata" class="mt-4 inline-flex items-center gap-2 text-sm opacity-85 hover:opacity-100 transition-opacity">
+            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle></svg>
+            @sisiplusbykatadata
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-8 md:gap-16">
+          <div>
+            <div class="text-sm font-bold mb-2.5">Informasi</div>
+            <ul class="flex flex-col gap-1.5 text-sm opacity-85">
+              <li><a class="hover:opacity-100 transition-opacity" href="index.html">Beranda</a></li>
+              <li><a class="hover:opacity-100 transition-opacity" href="index.html">Event</a></li>
+              <li><a class="hover:opacity-100 transition-opacity" href="#bagian-tentang">Tentang Kami</a></li>
+              <li><a class="hover:opacity-100 transition-opacity" href="#bagian-narahubung">Kontak</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="text-sm font-bold mb-2.5">Hubungi Kami</div>
+            <ul class="flex flex-col gap-1.5 text-sm opacity-85">
+              <li><a href="mailto:event@katadata.co.id" class="hover:opacity-100 transition-opacity">event@katadata.co.id</a></li>
+              <li><a href="tel:+6285946468669" class="hover:opacity-100 transition-opacity">+62 859 4646 8669</a></li>
+              <li class="leading-snug">Jl. Bulungan No.76, Kota<br />Jakarta Selatan 12130</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between gap-3 md:gap-8 pt-4 border-t border-white/15 text-xs opacity-85">
+        <div><a href="https://sisiplus.katadata.co.id/" target="_blank" rel="noopener noreferrer" class="hover:underline">© 2026 Sisiplus by Katadata. Hak cipta dilindungi undang-undang.</a></div>
+        <div class="md:text-right md:max-w-90 leading-relaxed">Kamu bisa angkat brand profile dan asosiasikan brand serta produk dengan flagship event kami.<br />Silakan hubungi <a href="mailto:event@katadata.co.id" class="font-semibold text-white hover:underline">event@katadata.co.id</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="photo-dialog" aria-label="Foto Permata Bank MNRN 2027">
+    <div class="sticky top-0 z-10 flex items-center justify-between bg-white px-5 py-3 border-b border-border">
+      <span class="font-semibold text-text">Semua foto (1)</span>
+      <button type="button" id="btn-close-photo" aria-label="Tutup" class="p-1 text-text-muted hover:text-text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-5">
+      <div class="relative aspect-video overflow-hidden rounded-xl bg-bg-subtle">
+        <img alt="" aria-hidden="true" loading="lazy" decoding="async" class="scale-110 object-cover blur-2xl absolute inset-0 w-full h-full" src="assets/image/banner.jpg" />
+        <img alt="Permata Bank MNRN 2027" loading="lazy" decoding="async" class="object-contain absolute inset-0 w-full h-full" src="assets/image/banner.jpg" />
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" role="region" aria-label="Notifikasi" class="fixed z-[100] inset-x-0 bottom-4 sm:inset-x-auto sm:right-4 sm:bottom-4 flex flex-col gap-2 px-4 sm:px-0 pointer-events-none"></div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
