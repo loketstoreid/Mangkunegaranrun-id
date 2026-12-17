@@ -16,7 +16,8 @@
 
 -- ---------- 1. GRANT privileges (kunci perbaikan) ----------
 grant usage on schema public to anon, authenticated;
-grant select, insert, update on public.participants to anon, authenticated;
+revoke insert, select, update on public.participants from anon;
+grant select, update on public.participants to authenticated;
 grant select on public.profiles to anon, authenticated;
 grant usage, select on all sequences in schema public to anon, authenticated;
 
@@ -76,11 +77,15 @@ where payment_proof_path is null
   and payment_status = 'pending';
 
 -- ---------- 4. Nomor registrasi untuk peserta lama ----------
-update public.participants
-set nomor_registrasi = 'MNRN27-' || to_char(created_at, 'YYYYMM') || '-'
-  || lpad((row_number() over (partition by to_char(created_at, 'YYYYMM')
-                               order by created_at))::text, 5, '0')
-where nomor_registrasi is null;
+with numbered as (
+  select id, row_number() over (
+    partition by to_char(created_at, 'YYYYMM') order by created_at, id
+  ) as seq
+  from public.participants where nomor_registrasi is null
+)
+update public.participants p
+set nomor_registrasi = 'MNRN27-' || to_char(p.created_at, 'YYYYMM') || '-' || lpad(n.seq::text, 5, '0')
+from numbered n where p.id = n.id;
 
 -- Trigger nomor registrasi otomatis (peserta baru)
 create or replace function public.assign_registration_number()
@@ -112,6 +117,69 @@ drop trigger if exists trg_participants_regno on public.participants;
 create trigger trg_participants_regno
   before insert on public.participants
   for each row execute function public.assign_registration_number();
+-- Pendaftaran publik melalui RPC. Peserta tidak diberi hak SELECT tabel.
+create or replace function public.register_participant(p_participant jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_participant public.participants%rowtype;
+  v_category text;
+  v_proof_path text;
+begin
+  if p_participant is null or jsonb_typeof(p_participant) <> 'object' then
+    raise exception 'Data pendaftaran tidak valid.' using errcode = '22023';
+  end if;
+
+  v_category := p_participant->>'kategori';
+  v_proof_path := nullif(trim(p_participant->>'payment_proof_path'), '');
+
+  if v_category not in ('5K', '10K', '21K') then
+    raise exception 'Kategori lomba tidak valid.' using errcode = '22023';
+  end if;
+  if nullif(trim(p_participant->>'nama'), '') is null
+     or nullif(trim(p_participant->>'email'), '') is null
+     or nullif(trim(p_participant->>'whatsapp'), '') is null then
+    raise exception 'Nama, email, dan WhatsApp wajib diisi.' using errcode = '22023';
+  end if;
+  if v_proof_path is not null and v_proof_path !~ '^payment-proofs/proofs/[A-Za-z0-9._-]+$' then
+    raise exception 'Lokasi bukti pembayaran tidak valid.' using errcode = '22023';
+  end if;
+
+  insert into public.participants (
+    nama, email, whatsapp, gender, tanggal_lahir, kewarganegaraan,
+    kota, alamat, jersey, kategori, referensi, harga,
+    payment_proof_path, payment_status
+  ) values (
+    trim(p_participant->>'nama'),
+    lower(trim(p_participant->>'email')),
+    trim(p_participant->>'whatsapp'),
+    nullif(trim(p_participant->>'gender'), ''),
+    nullif(p_participant->>'tanggal_lahir', '')::date,
+    nullif(trim(p_participant->>'kewarganegaraan'), ''),
+    nullif(trim(p_participant->>'kota'), ''),
+    nullif(trim(p_participant->>'alamat'), ''),
+    nullif(trim(p_participant->>'jersey'), ''),
+    v_category,
+    nullif(trim(p_participant->>'referensi'), ''),
+    greatest(coalesce(nullif(p_participant->>'harga', '')::numeric, 0), 0),
+    v_proof_path,
+    case when v_proof_path is null then 'unpaid' else 'pending' end
+  ) returning * into v_participant;
+
+  return jsonb_build_object(
+    'id', v_participant.id,
+    'nomor_registrasi', v_participant.nomor_registrasi,
+    'payment_status', v_participant.payment_status
+  );
+end;
+$$;
+
+revoke all on function public.register_participant(jsonb) from public;
+grant execute on function public.register_participant(jsonb) to anon, authenticated;
+
 
 -- updated_at otomatis
 create or replace function public.set_updated_at()
@@ -196,7 +264,7 @@ create policy payment_proofs_insert_public
     bucket_id = 'payment-proofs'
     and (storage.foldername(name))[1] = 'proofs'
     and name ~ '^proofs/[A-Za-z0-9._-]+$'
-    and upper(coalesce(contenttype, '')) in (
+    and upper(coalesce(metadata->>'mimetype', '')) in (
       'IMAGE/JPEG', 'IMAGE/JPG', 'IMAGE/PNG', 'IMAGE/WEBP'
     )
     and coalesce(metadata->>'size', '0')::bigint <= 5242880
