@@ -17,6 +17,9 @@
   var proofFile = null;
   var submitting = false;
   var lastSubmitAt = 0;
+  var loadingStartedAt = 0;
+  var loadingTimer = null;
+  var LOADING_DURATION_MS = 180000;
 
   var form = document.getElementById("registrationForm");
   var loadingScreen = document.getElementById("loadingScreen");
@@ -482,6 +485,40 @@
     }
   }
 
+  function startCinematicLoading() {
+    loadingStartedAt = Date.now();
+    if (loadingScreen) loadingScreen.classList.add("active");
+    document.body.style.overflow = "hidden";
+    setLoadingStatus("Menghubungkan ke server…", 1);
+
+    var messages = [
+      "Mengamankan data pendaftaran…",
+      "Memvalidasi informasi peserta…",
+      "Menyiapkan konfirmasi pendaftaran…",
+      "Menyelesaikan proses dengan aman…"
+    ];
+
+    if (loadingTimer) clearInterval(loadingTimer);
+    loadingTimer = setInterval(function () {
+      var elapsed = Date.now() - loadingStartedAt;
+      var progress = Math.min(99, Math.floor(elapsed / LOADING_DURATION_MS * 99));
+      var messageIndex = Math.min(messages.length - 1, Math.floor(elapsed / 30000));
+      setLoadingStatus(messages[messageIndex], progress);
+    }, 500);
+  }
+
+  function waitForCinematicLoading() {
+    var remaining = Math.max(0, LOADING_DURATION_MS - (Date.now() - loadingStartedAt));
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        if (loadingTimer) clearInterval(loadingTimer);
+        loadingTimer = null;
+        setLoadingStatus("Pendaftaran berhasil! Mengalihkan halaman…", 100);
+        resolve();
+      }, remaining);
+    });
+  }
+
   function generateProofObjectName() {
     var rand = Date.now().toString(36) + "-" +
       Math.random().toString(36).slice(2, 10);
@@ -605,8 +642,7 @@
       '<span class="btn-spinner"></span>'
     );
 
-    loadingScreen.classList.add("active");
-    setLoadingStatus("Menghubungkan ke server…", 10);
+    startCinematicLoading();
 
     try {
       if (!window.supabaseClient) {
@@ -618,7 +654,7 @@
       var proofPath = await uploadProof();
       var participant = await insertParticipant(proofPath);
 
-      setLoadingStatus("Pendaftaran tersimpan ✓", 100);
+      setLoadingStatus("Pendaftaran tersimpan ✓", 99);
 
       var category = getSelectedCategory();
 
@@ -647,9 +683,8 @@
         JSON.stringify(success)
       );
 
-      setTimeout(function () {
-        window.location.replace("success.html");
-      }, 700);
+      await waitForCinematicLoading();
+      window.location.replace("success.html");
 
       return true;
 
@@ -659,6 +694,9 @@
         : "Terjadi kesalahan.";
 
       console.error("[form] submit gagal:", error);
+      if (loadingTimer) clearInterval(loadingTimer);
+      loadingTimer = null;
+      document.body.style.overflow = "";
 
       showFormError(
         message +
